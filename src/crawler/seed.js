@@ -6,10 +6,10 @@ const redisConnection = {
     maxRetriesPerRequest: null
 }
 
-const crawlQueue = new Queue('wiki-crawler-v2', { connection: redisConnection });
+const crawlQueue = new Queue('wiki-crawler-v3', { connection: redisConnection });
 
 async function seed() {
-    const seedUrl = 'https://en.wikipedia.org/wiki/Human';
+    const seedUrl = 'https://en.wikipedia.org/wiki/Algorithm';
     console.log(`Pushing seed URL to queue: ${seedUrl}`);
     await crawlQueue.add('crawl', { url: seedUrl });
     console.log('Seed job added successfully.');

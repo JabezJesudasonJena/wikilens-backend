@@ -19,7 +19,7 @@ services:
         postgres:
           condition: service_healthy
   postgres:
-    image: postgres:15
+    image: pgvector/pgvector:pg15
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgrespass
@@ -27,7 +27,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - wikiscraperdata:/var/lib/postgresql/data
+      - wikiscraperpgvector:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -50,4 +50,4 @@ services:
       - "6379:6379"
 
 volumes:
-  wikiscraperdata:
+  wikiscraperpgvector:

@@ -5,10 +5,12 @@
 
 generator client {
   provider = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
 datasource db {
   provider = "postgresql"
+  extensions = [vector]
 }
 
 model VisitedUrl {
@@ -22,6 +24,8 @@ model Article {
   title     String
   content   String   @db.Text
   createdAt DateTime @default(now())
+
+  embedding Unsupported("vector(384)")?
   
   @@index([url]) // Adds a B-tree index to speed up URL queries
 }
