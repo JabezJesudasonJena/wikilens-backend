@@ -69,6 +69,6 @@ app.get('/search', async (req, res) => {
 });
 
 // Fixed port mapping to match console log
-app.listen(3001, () => {
+app.listen(3001, '0.0.0.0', () => {
     console.log(`Search Engine API running on port 3001`);
 });
