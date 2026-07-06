@@ -9,7 +9,7 @@ const redisConnection = {
 const crawlQueue = new Queue('wiki-crawler-v3', { connection: redisConnection });
 
 async function seed() {
-    const seedUrl = 'https://en.wikipedia.org/wiki/Algorithm';
+    const seedUrl = 'https://en.wikipedia.org/wiki/computer';
     console.log(`Pushing seed URL to queue: ${seedUrl}`);
     await crawlQueue.add('crawl', { url: seedUrl });
     console.log('Seed job added successfully.');
